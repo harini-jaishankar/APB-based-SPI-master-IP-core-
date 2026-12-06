@@ -1,0 +1,19 @@
+
+# ModelSim / Questa generated files
+**/sim/work/
+**/sim/vsim.wlf
+**/sim/*.cr.mti
+**/sim/*.mpf
+
+# Backup files
+*.bak
+*.swp
+*~
+
+# Temporary files
+*.tmp
+*.log
+
+# Windows files
+Thumbs.db
+Desktop.ini
