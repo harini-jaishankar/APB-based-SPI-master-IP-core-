@@ -1,13 +1,13 @@
 module sr(input pclk,preset_n,ss_i,send_data_i,lsbfe_i,cpha_i,cpol_i,miso_receive_sclk_i,miso_receive_sclk0_i,mosi_send_sclk_i,mosi_send_sclk0_i,miso_i,receive_data_i,
-          input [7:0]data_miso_i,
+          input [7:0]data_mosi_i,
           output reg mosi_o,
-          output reg [7:0]data_miso_o);
+          output [7:0]data_miso_o);
 
 reg [7:0]temp;
 reg [7:0]shift_register;
 reg [2:0]count,count1,count2,count3;
 
-assign data_miso_o = receive_data_i ? temp : 8'hoo;
+assign data_miso_o = receive_data_i ? temp : 8'h0;
 
 // shift_Register block....
 always @(posedge pclk or negedge preset_n) begin
@@ -79,7 +79,7 @@ begin
                                     if(mosi_send_sclk0_i)
                                         mosi_o <= shift_register[count1];
                                     else
-                                        mosi_o <= miso_i;
+                                        mosi_o <= mosi_o;
                                 end
                             else
                                 mosi_o <= 3'd7;
@@ -124,7 +124,7 @@ begin
                             if(count1>=3'd0)
                                 begin
                                     if(mosi_send_sclk_i)
-                                        count1 <= count - 1'b1;
+                                        count1 <= count1 - 1'b1;
                                     else
                                         count1 <= count1;
                                 end
@@ -165,7 +165,7 @@ end
 // count2 and count3 block...
 always @(posedge pclk or negedge preset_n) 
 begin
-    if(preset_n)
+    if(!preset_n)
         begin
             count2 <= 3'b000;
             count3 <= 3'b111;
@@ -184,7 +184,7 @@ begin
                             if(count2<=3'd7)
                                 begin
                                     if(miso_receive_sclk0_i)
-                                        count2 <= count2 - 1'b1;
+                                        count2 <= count2 + 1'b1;
                                     else
                                         count2 <= count2;           
                                 end 
@@ -203,7 +203,35 @@ begin
                             else
                                 count3 <= 3'd7;
                         end                                               
-                end       
+                end  
+            else 
+            begin
+                if(lsbfe_i)
+                        begin
+                            if(count2<=3'd7)
+                                begin
+                                    if(miso_receive_sclk_i)
+                                        count2 <= count2 + 1'b1;
+                                    else
+                                        count2 <= count2;           
+                                end 
+                            else
+                                count2 <= 3'd0;
+                        end
+                    else
+                        begin
+                            if(count3>=3'd0)
+                                begin
+                                    if(miso_receive_sclk_i)
+                                        count3 <= count3 -1'b1;
+                                    else
+                                        count3 <= count3;
+                                end
+                            else
+                                count3 <= 3'd7;
+                        end 
+            end
+
         end
 end
 
@@ -211,8 +239,9 @@ end
 always @(posedge pclk or negedge preset_n) 
 begin
     if(!preset_n)
-            temp[count2] <= 8'b0;
-            temp[count3] <= 8'b0;
+	begin
+            temp <= 8'b0;
+	end
     else if(ss_i)
         begin
             temp[count2] <= temp[count2];

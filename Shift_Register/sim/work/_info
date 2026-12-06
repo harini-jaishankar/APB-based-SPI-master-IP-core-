@@ -1,0 +1,80 @@
+m255
+K4
+z2
+!s11f vlog 2020.1 2020.02, Feb 28 2020
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+dC:/intelFPGA/20.1
+vbrg
+Z0 !s110 1796580948
+!i10b 1
+!s100 ThH<`YCJBN6?14@4XQQ]52
+Z1 !s11b Dg1SIo80bB@j0V0VzS_@n1
+IE<N0oKgSTDceU@H?_o]6k3
+Z2 VDg1SIo80bB@j0V0VzS_@n1
+Z3 dD:/MAVEN SILICON LABS/APB based SPI master IP core/Shift_Register/sim
+w1796546704
+8D:/MAVEN SILICON LABS/APB based SPI master IP core/Baud_Rate_Generator/rtl/brg.v
+FD:/MAVEN SILICON LABS/APB based SPI master IP core/Baud_Rate_Generator/rtl/brg.v
+!i122 13
+L0 1 120
+Z4 OV;L;2020.1;71
+r1
+!s85 0
+31
+Z5 !s108 1796580948.000000
+!s107 D:/MAVEN SILICON LABS/APB based SPI master IP core/Baud_Rate_Generator/rtl/brg.v|
+!s90 -reportprogress|300|-work|work|-stats=none|D:/MAVEN SILICON LABS/APB based SPI master IP core/Baud_Rate_Generator/rtl/brg.v|
+!i113 1
+Z6 o-work work
+Z7 tCvgOpt 0
+vsr
+R0
+!i10b 1
+!s100 Q`O=z45H=2D>e5jCP64Ud3
+R1
+IMNJNOk4N_:18lXFc7]g^A1
+R2
+R3
+w1796580499
+8D:/MAVEN SILICON LABS/APB based SPI master IP core/Shift_Register/rtl/sr.v
+FD:/MAVEN SILICON LABS/APB based SPI master IP core/Shift_Register/rtl/sr.v
+!i122 11
+L0 1 309
+R4
+r1
+!s85 0
+31
+R5
+!s107 D:/MAVEN SILICON LABS/APB based SPI master IP core/Shift_Register/rtl/sr.v|
+!s90 -reportprogress|300|-work|work|-stats=none|D:/MAVEN SILICON LABS/APB based SPI master IP core/Shift_Register/rtl/sr.v|
+!i113 1
+R6
+R7
+vsr_tb
+R0
+!i10b 1
+!s100 H:1713`YMEUOgnDEjAJmS0
+R1
+IgGbSV822DgcD4n3@kVE0?0
+R2
+R3
+w1796580831
+8D:/MAVEN SILICON LABS/APB based SPI master IP core/Shift_Register/tb/sr_tb.v
+FD:/MAVEN SILICON LABS/APB based SPI master IP core/Shift_Register/tb/sr_tb.v
+!i122 12
+L0 1 131
+R4
+r1
+!s85 0
+31
+R5
+!s107 D:/MAVEN SILICON LABS/APB based SPI master IP core/Shift_Register/tb/sr_tb.v|
+!s90 -reportprogress|300|-work|work|-stats=none|D:/MAVEN SILICON LABS/APB based SPI master IP core/Shift_Register/tb/sr_tb.v|
+!i113 1
+R6
+R7
