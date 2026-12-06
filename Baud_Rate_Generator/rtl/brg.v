@@ -9,7 +9,7 @@ reg [11:0]count;
 wire pre_sclk;
 
 assign baud_rate_divisor_o = (sppr_i + 1)*2**(spr_i + 1);
-assign pre_sclk = cpol_i ? 1'b0 :1'b1;
+assign pre_sclk = cpol_i ? 1'b1 :1'b0;
 
 
 // count architecture
