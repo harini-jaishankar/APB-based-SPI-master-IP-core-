@@ -1,0 +1,15 @@
+{D:/MAVEN SILICON LABS/APB based SPI master IP core/Baud_Rate_Generator/rtl/brg.v} {1 {vlog -work work -stats=none {D:/MAVEN SILICON LABS/APB based SPI master IP core/Baud_Rate_Generator/rtl/brg.v}
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+-- Compiling module brg
+
+Top level modules:
+	brg
+
+} {} {}} {D:/MAVEN SILICON LABS/APB based SPI master IP core/Baud_Rate_Generator/tb/brg_tb.v} {1 {vlog -work work -stats=none {D:/MAVEN SILICON LABS/APB based SPI master IP core/Baud_Rate_Generator/tb/brg_tb.v}
+Model Technology ModelSim - Intel FPGA Edition vlog 2020.1 Compiler 2020.02 Feb 28 2020
+-- Compiling module brg_tb
+
+Top level modules:
+	brg_tb
+
+} {} {}}
