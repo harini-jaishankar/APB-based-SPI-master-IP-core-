@@ -84,8 +84,9 @@ endtask
 
 task send_data;
 begin
+#20;
 send_data_i = 1'b1;
-#30;
+#10;
 send_data_i = 1'b0;
 end
 endtask
@@ -93,7 +94,7 @@ endtask
 task receive_data;
 begin
 receive_data_i = 1'b1;
-#30;
+#10;
 receive_data_i = 1'b0;
 end
 endtask
@@ -120,9 +121,9 @@ begin
     data_mosi(8'b10101010);
     send_data;
      br_inputs;
-    #2000;
+    #700;
     receive_data;
-    #2000;
+    #200;
     $finish;
 end
 
