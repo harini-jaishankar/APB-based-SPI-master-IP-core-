@@ -1,9 +1,9 @@
-
 # ModelSim / Questa generated files
 **/sim/work/
 **/sim/vsim.wlf
 **/sim/*.cr.mti
 **/sim/*.mpf
+**/sim/*.vstf
 
 # Backup files
 *.bak
