@@ -9,7 +9,7 @@ reg [1:0]spi_mode_i;
 reg [2:0]sppr_i,spr_i;
 wire sclk_o,miso_receive_sclk0_o,miso_receive_sclk_o,mosi_send_sclk0_o,mosi_send_sclk_o;
 wire [11:0]baud_rate_divisor_o;
-
+ 
 //baud_rate_generator instantiation...
 brg dut1(.pclk(pclk),.preset_n(preset_n),.spiswai_i(spiswai_i),.cpol_i(cpol_i),.cpha_i(cpha_i),.ss_i(ss_i),.spi_mode_i(spi_mode_i),.sppr_i(sppr_i),.spr_i(spr_i),.sclk_o(sclk_o),.miso_receive_sclk_o(miso_receive_sclk_o),.miso_receive_sclk0_o(miso_receive_sclk0_o),.mosi_send_sclk_o(mosi_send_sclk_o),.mosi_send_sclk0_o(mosi_send_sclk0_o),.baud_rate_divisor_o(baud_rate_divisor_o));
 
@@ -120,7 +120,7 @@ begin
     data_miso(1'b1);
     data_mosi(8'b10101010);
     send_data;
-     br_inputs;
+    br_inputs;
     #700;
     receive_data;
     #200;

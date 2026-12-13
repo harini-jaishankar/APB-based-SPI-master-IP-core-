@@ -4,7 +4,7 @@ module sr(input pclk,preset_n,ss_i,send_data_i,lsbfe_i,cpha_i,cpol_i,miso_receiv
           output [7:0]data_miso_o);
 
 reg [7:0]temp;
-reg [7:0]shift_register;
+reg [7:0]shift_register; 
 reg [2:0]count,count1,count2,count3;
 
 assign data_miso_o = receive_data_i ? temp : 8'h0;
@@ -43,7 +43,7 @@ begin
                                         mosi_o <= mosi_o;
                                 end
                             else
-                                mosi_o <= 3'd0;
+                                count <= 3'd0;
                         end
                     else
                         begin
@@ -55,7 +55,7 @@ begin
                                         mosi_o <= mosi_o;
                                 end
                             else
-                                mosi_o <= 3'd7;
+                                count <= 3'd7;
                         end
                 end    
             else
@@ -70,7 +70,7 @@ begin
                                         mosi_o <= mosi_o;
                                 end
                             else
-                                mosi_o <= 3'd0;
+                                count <= 3'd0;
                         end
                     else
                         begin
@@ -82,7 +82,7 @@ begin
                                         mosi_o <= mosi_o;
                                 end
                             else
-                                mosi_o <= 3'd7;
+                                count <= 3'd7;
                         end
                 end
         end
