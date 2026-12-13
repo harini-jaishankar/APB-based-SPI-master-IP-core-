@@ -31,11 +31,11 @@ reset;
 spi_mode_i = 2'b00;
 spiswai_i = 1'b0;
 mstr_i = 1'b1;
-baud_rate_divisor_i = 12'd8;
+baud_rate_divisor_i = 12'd16;
 send_data_i = 1'b1;
 #10;
 send_data_i = 1'b0;
-#1000 $finish;
+#1500 $finish;
 end
 
 initial
