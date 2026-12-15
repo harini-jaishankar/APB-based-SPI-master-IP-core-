@@ -26,11 +26,11 @@ reg [7:0]prmux;
 
 wire [7:0] spi_sr;
 wire wr_enb,rd_enb;
-wire spif,sptef,modf,ssoe,sptie,spe,spie,modfen,spiswai_i,mstr;
-wire [1:0] spi_mode_i = spi_mode_o;
+wire spif,sptef,modf,ssoe,sptie,spe,spie,modfen; 
+wire [2:0] paddr = paddr_i [2:0];
 wire sel_s,sel_p,sel_q,sel_r;
 
-//pready_o
+//pready_o`
 assign pready_o = (state == enable) ? 1'b1 : 1'b0;
 
 //pslverr_o
@@ -51,10 +51,10 @@ begin
     if(!preset_n)
         spi_cr_1 <= 8'h04;
     else if(!wr_enb)
-         spi_cr_1 <= 8'h04;
+         spi_cr_1 <= spi_cr_1;
     else
         begin
-            if(paddr_i==3'b000)
+            if(paddr==3'b000)
                spi_cr_1 <= pwdata_i;
             else
                 spi_cr_1 <= spi_cr_1;
@@ -68,11 +68,11 @@ begin
     if(!preset_n)
         spi_cr_2 <= 8'h00;
     else if(!wr_enb)
-        spi_cr_2 <= 8'h00;
+        spi_cr_2 <= spi_cr_2;
     else    
         begin
-            if(paddr_i==3'b001)
-                spi_cr_2 <= (pwdata_i && cr2_mask);
+            if(paddr==3'b001)
+                spi_cr_2 <= pwdata_i & cr2_mask;
             else
                 spi_cr_2 <= spi_cr_2;
         end
@@ -84,11 +84,11 @@ begin
     if(!preset_n)
         spi_br <= 8'h00;
     else if(!wr_enb)
-        spi_br <= 8'h00;
+        spi_br <= spi_br;
     else
         begin
-            if(paddr_i==3'b010)
-                spi_br <= pwdata_i && br_mask;
+            if(paddr==3'b010)
+                spi_br <= pwdata_i & br_mask;
             else
                 spi_br <= spi_br;
         end
@@ -96,7 +96,7 @@ end
 
 
 //spi_dr
-assign sel_s = ((!spiswai_i && spi_mode_i == 2'b01) || spi_mode_i == 2'b00);
+assign sel_s = ((!spiswai_o && spi_mode_o == 2'b01) || spi_mode_o == 2'b00);
 assign sel_p = ((spi_dr == pwdata_i) && sel_s && (spi_dr != miso_data_i));
 assign sel_q = sel_s && receive_data;
 
@@ -109,30 +109,30 @@ begin
             if(sel_p)
                spi_dr <= 8'b0;
             else
-                spi_dr <= spi_dr;
-        end
-    else
-        begin
-            if(paddr_i==3'b101)
-                spi_dr <= pwdata_i; 
-            else
                 begin
                     if(sel_q)
                         spi_dr <= miso_data_i;
                     else
                         spi_dr <= spi_dr;
                 end
+        end
+    else
+        begin
+            if(paddr==3'b101)
+                spi_dr <= pwdata_i; 
+            else
+                spi_dr <= spi_dr;
         end    
 end
 
 
 //send_data_o...
-assign sel_r =  (((!spiswai_i && spi_mode_i==2'b01) || spi_mode_i==2'b00) && spi_dr==pwdata_i && spi_dr==miso_data_i);
+assign sel_r =  (((!spiswai_o && spi_mode_o==2'b01) || spi_mode_o==2'b00) && spi_dr==pwdata_i && spi_dr!=miso_data_i);
 always @(posedge pclk or negedge preset_n ) 
 begin
     if(!preset_n)
         send_data_o <= 1'b0;
-    else if(!wr_enb)
+    else if(wr_enb)
         send_data_o <= 1'b0;
     else
         begin
@@ -158,7 +158,7 @@ end
 assign spif = spi_dr!=8'b00000000 ? 1'b1 : 1'b0;
 
 // modf
-assign modf = !ss_i & mstr & modfen & !ssoe;
+assign modf = !ss_i & mstr_o & modfen & !ssoe;
 
 //sptef
 assign sptef = spi_dr==8'b00000000 ? 1'b1 : 1'b0;
@@ -183,7 +183,7 @@ assign spr_o = spi_br[2:0];
 //prdata_o..
 always @(*) 
 begin
-    case(paddr_i)
+    case(paddr)
         3'b000  : prmux = spi_cr_1;
         3'b001  : prmux = spi_cr_2;
         3'b010  : prmux = spi_br;
@@ -199,13 +199,13 @@ end
 always @(*) 
 begin
     if((!spie && !sptie))
-        spi_interrupt_request_o <= 1'b0;
+        spi_interrupt_request_o = 1'b0;
     else if(spie && !sptie)
-        spi_interrupt_request_o <= spif  || modf;
+        spi_interrupt_request_o = spif  || modf;
     else if(!spie && sptie)
-        spi_interrupt_request_o <= sptef;
+        spi_interrupt_request_o = sptef;
     else
-        spi_interrupt_request_o <= spif || modf || sptef;  
+        spi_interrupt_request_o = spif || modf || sptef;  
 end
 
 //APB SLAVE INTERFACE - FSM 
@@ -248,9 +248,9 @@ begin
                                 spi_mode_o <= spi_run;
                 spi_wait : if(spe)
                                 spi_mode_o <= spi_run;
-                            else if(spiswai_i)
+                            else if(spiswai_o)
                                 spi_mode_o <= spi_stop;
-                spi_stop : if(!spiswai_i)
+                spi_stop : if(!spiswai_o)
                                 spi_mode_o <= spi_wait;
                             else if(spe)
                                 spi_mode_o <= spi_run;   
