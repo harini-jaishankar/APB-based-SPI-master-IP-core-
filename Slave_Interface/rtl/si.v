@@ -1,4 +1,4 @@
-module si(input pclk,preset_n,pwrite_i,psel_i,penable_i,ss_i,receive_data,tip_i,
+module si(input pclk,preset_n,pwrite_i,psel_i,penable_i,ss_i,receive_data_i,tip_i,
           input [31:0]paddr_i,
           input [7:0]pwdata_i,
           input [7:0]miso_data_i,
@@ -21,6 +21,8 @@ localparam [7:0] cr2_mask = 8'h1B,
                  br_mask  = 8'h77;
 
 reg [1:0] state;
+reg [1:0]next_state;
+reg [1:0]next_spi_mode;
 reg [7:0] spi_cr_1,spi_cr_2,spi_dr,spi_br;
 reg [7:0]prmux;
 
@@ -98,7 +100,7 @@ end
 //spi_dr
 assign sel_s = ((!spiswai_o && spi_mode_o == 2'b01) || spi_mode_o == 2'b00);
 assign sel_p = ((spi_dr == pwdata_i) && sel_s && (spi_dr != miso_data_i));
-assign sel_q = sel_s && receive_data;
+assign sel_q = sel_s && receive_data_i;
 
 always @(posedge pclk or negedge preset_n) 
 begin
@@ -127,8 +129,8 @@ end
 
 
 //send_data_o...
-assign sel_r =  (((!spiswai_o && spi_mode_o==2'b01) || spi_mode_o==2'b00) && spi_dr==pwdata_i && spi_dr!=miso_data_i);
-always @(posedge pclk or negedge preset_n ) 
+assign sel_r =  (((!spiswai_o && spi_mode_o==2'b01) || spi_mode_o==2'b00) && (spi_dr==pwdata_i) && (spi_dr!=miso_data_i));
+always @(posedge pclk or negedge preset_n )
 begin
     if(!preset_n)
         send_data_o <= 1'b0;
@@ -198,7 +200,7 @@ end
 //spi_interrupt_request
 always @(*) 
 begin
-    if((!spie && !sptie))
+    if(!spie && !sptie)
         spi_interrupt_request_o = 1'b0;
     else if(spie && !sptie)
         spi_interrupt_request_o = spif  || modf;
@@ -214,49 +216,55 @@ begin
     if(!preset_n)
         state <= idle;
     else   
-        begin
-            case(state)
-                idle : if(psel_i && !penable_i)
-                            state <= setup;
-                setup : if(!psel_i)
-                            state <= idle;
-                        else if(psel_i && penable_i)
-                            state <= enable;
-                        else 
-                            state <= setup;
-                enable : if(!psel_i)
-                            state <= idle;
-                        else 
-                            state <= setup;
-                default : state <= idle;
-            endcase    
-        end
+        state <= next_state;
 end
 
-
+always @(*) 
+begin
+    next_state = state;                
+    case(state)
+        idle : if(psel_i && !penable_i)
+                    next_state = setup;
+        setup : if(!psel_i)
+                    next_state = idle;
+                else if(psel_i && penable_i)
+                    next_state = enable;
+                else 
+                    next_state = setup;
+        enable : if(!psel_i)
+                    next_state = idle;
+                else 
+                    next_state = setup;
+        default : next_state = idle;
+    endcase    
+end
 //SPI_MODE--FSM
 always @(posedge pclk or negedge preset_n) 
 begin
     if(!preset_n)
         spi_mode_o <= spi_run;
     else
-        begin
-            case(spi_mode_o)
-                spi_run : if(!spe)
-                                spi_mode_o <= spi_wait;
-                          else
-                                spi_mode_o <= spi_run;
-                spi_wait : if(spe)
-                                spi_mode_o <= spi_run;
-                            else if(spiswai_o)
-                                spi_mode_o <= spi_stop;
-                spi_stop : if(!spiswai_o)
-                                spi_mode_o <= spi_wait;
-                            else if(spe)
-                                spi_mode_o <= spi_run;   
-                default :       spi_mode_o <= spi_run;
-            endcase                         
-        end
+        spi_mode_o <= next_spi_mode;
+end
+
+always @(*) 
+begin
+    next_spi_mode = spi_mode_o;        
+    case(spi_mode_o)
+        spi_run : if(!spe)
+                        next_spi_mode = spi_wait;
+                  else
+                        next_spi_mode = spi_run;
+        spi_wait : if(spe)
+                        next_spi_mode = spi_run;
+                    else if(spiswai_o)
+                        next_spi_mode = spi_stop;
+        spi_stop : if(!spiswai_o)
+                        next_spi_mode = spi_wait;
+                    else if(spe)
+                        next_spi_mode = spi_run;   
+        default :       next_spi_mode = spi_run;
+    endcase                         
 end
 
 endmodule
