@@ -1,5 +1,5 @@
 module si_tb;
-reg pclk,preset_n,pwrite_i,psel_i,penable_i,ss_i,receive_data,tip_i;
+reg pclk,preset_n,pwrite_i,psel_i,penable_i,ss_i,receive_data_i,tip_i;
 reg [31:0]paddr_i;
 reg [7:0]pwdata_i,miso_data_i;
 wire [7:0]pr_data_o,mosi_data_o;
@@ -8,13 +8,13 @@ wire [2:0]sppr_o,spr_o;
 wire [1:0]spi_mode_o;
 
 
-si dut(.pclk(pclk),.preset_n(preset_n),.paddr_i(paddr_i),.pwrite_i(pwrite_i),.psel_i(psel_i),.penable_i(penable_i),.ss_i(ss_i),.receive_data(receive_data),.tip_i(tip_i),.pwdata_i(pwdata_i),.miso_data_i(miso_data_i),.pr_data_o(pr_data_o),.mstr_o(mstr_o),.cpol_o(cpol_o),.cpha_o(cpha_o),.lsbfe_o(lsbfe_o),.spiswai_o(spiswai_o),.pready_o(pready_o),.pslverr_o(pslverr_o),.spi_interrupt_request_o(spi_interrupt_request_o),.send_data_o(send_data_o),.sppr_o(sppr_o),.spr_o(spr_o),.mosi_data_o(mosi_data_o),.spi_mode_o(spi_mode_o));
+si dut(.pclk(pclk),.preset_n(preset_n),.paddr_i(paddr_i),.pwrite_i(pwrite_i),.psel_i(psel_i),.penable_i(penable_i),.ss_i(ss_i),.receive_data_i(receive_data_i),.tip_i(tip_i),.pwdata_i(pwdata_i),.miso_data_i(miso_data_i),.pr_data_o(pr_data_o),.mstr_o(mstr_o),.cpol_o(cpol_o),.cpha_o(cpha_o),.lsbfe_o(lsbfe_o),.spiswai_o(spiswai_o),.pready_o(pready_o),.pslverr_o(pslverr_o),.spi_interrupt_request_o(spi_interrupt_request_o),.send_data_o(send_data_o),.sppr_o(sppr_o),.spr_o(spr_o),.mosi_data_o(mosi_data_o),.spi_mode_o(spi_mode_o));
 
 always #5 pclk = ~pclk;
 
 task initialize;
 begin
-{pclk,preset_n,paddr_i,pwrite_i,psel_i,penable_i,ss_i,receive_data,tip_i,miso_data_i,pwdata_i} = 0;
+{pclk,preset_n,paddr_i,pwrite_i,psel_i,penable_i,receive_data_i,miso_data_i,pwdata_i} = 0;
 {ss_i,tip_i} = 1'b1;
 end
 endtask
@@ -59,9 +59,9 @@ endtask
 
 task r_data;
 begin
-receive_data = 1'b1;
+receive_data_i = 1'b1;
 #10;
-receive_data = 1'b0;
+receive_data_i = 1'b0;
 end
 endtask
 
@@ -71,33 +71,33 @@ reset;
 
 //write operation...
 wr_data(32'd0,8'b10101010);
-#50;
+#20;
 wr_data(32'd1,8'b00010100);
-#50;
+#20;
 wr_data(32'd2,8'b11111111);
-#50;
-wr_data(32'd5,8'b11001100);
-#50;
+#20;
+wr_data(32'd5,8'b11111111);
+#20;
 
 ss_i = 1'b0;
 tip_i = 1'b1;
 miso_data_i = 8'b1;
 r_data;
-#30;
+#10;
 
 //read operation...
 rd_data(32'd1);
-#50;
+#20;
 rd_data(32'd2);
-#50;
+#20;
 rd_data(32'd5);
-#50;
+#20;
 rd_data(32'd0);
-#50;
+#20;
 ss_i = 1'b1;
 tip_i = 1'b0;
 
-#200 $finish;
+#50 $finish;
 end
 endmodule
 
