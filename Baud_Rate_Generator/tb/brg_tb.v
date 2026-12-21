@@ -7,8 +7,21 @@ wire [11:0]baud_rate_divisor_o;
 
 always #5 pclk = ~pclk;
 
-brg dut(pclk,preset_n,spiswai_i,cpol_i,cpha_i,ss_i,spi_mode_i,sppr_i,spr_i,sclk_o,miso_receive_sclk_o,miso_receive_sclk0_o,mosi_send_sclk_o,mosi_send_sclk0_o,baud_rate_divisor_o);
-
+brg dut(.pclk(pclk),
+        .preset_n(preset_n),
+        .spiswai_i(spiswai_i),
+        .cpol_i(cpol_i),
+        .cpha_i(cpha_i),
+        .ss_i(ss_i),
+        .spi_mode_i(spi_mode_i),
+        .sppr_i(sppr_i),
+        .spr_i(spr_i),
+        .sclk_o(sclk_o),
+        .miso_receive_sclk_o(miso_receive_sclk_o),
+        .miso_receive_sclk0_o(miso_receive_sclk0_o),
+        .mosi_send_sclk_o(mosi_send_sclk_o),
+        .mosi_send_sclk0_o(mosi_send_sclk0_o),
+        .baud_rate_divisor_o(baud_rate_divisor_o));
 
 task initialize;
 begin
