@@ -43,7 +43,7 @@ begin
                                         mosi_o <= mosi_o;
                                 end
                             else
-                                count <= 3'd0;
+                                mosi_o <= 3'd0;
                         end
                     else
                         begin
@@ -55,7 +55,7 @@ begin
                                         mosi_o <= mosi_o;
                                 end
                             else
-                                count <= 3'd7;
+                                mosi_o <= 3'd7;
                         end
                 end    
             else
@@ -70,7 +70,7 @@ begin
                                         mosi_o <= mosi_o;
                                 end
                             else
-                                count <= 3'd0;
+                                mosi_o <= 3'd0;
                         end
                     else
                         begin
@@ -82,7 +82,7 @@ begin
                                         mosi_o <= mosi_o;
                                 end
                             else
-                                count <= 3'd7;
+                                mosi_o <= 3'd7;
                         end
                 end
         end
@@ -239,14 +239,11 @@ end
 always @(posedge pclk or negedge preset_n) 
 begin
     if(!preset_n)
-	begin
-            temp <= 8'b0;
-	end
+        temp <= 8'b0;
     else if(ss_i)
-        begin
-            temp[count2] <= temp[count2];
-            temp[count3] <= temp[count3];        
-        end
+        temp<=temp;
+           // temp[count2] <= temp[count2];
+          //  temp[count3] <= temp[count3];        
     else
         begin
             if((!cpha_i && cpol_i) || (!cpol_i && cpha_i))
@@ -262,7 +259,7 @@ begin
                                 end
                             else
                                 temp[count2] <= 3'd0;
-                        end
+                        end  
                     else
                         begin
                             if(count3>=3'd0)
@@ -276,6 +273,7 @@ begin
                                 temp[count3] <= 3'd7;
                         end
                 end
+                    
             else
                 begin
                     if(lsbfe_i)
