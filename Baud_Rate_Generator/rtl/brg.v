@@ -20,7 +20,7 @@ always@(posedge pclk or negedge preset_n)
 	  count <= 12'b0;
 	else if(!ss_i && ((spi_mode_i == 2'b00) || ((spi_mode_i == 2'b01) && !spiswai_i)))
 	  begin  
-	    if(count == (baud_rate_divisor_o/2)-1'b1)
+	    if(count == ((baud_rate_divisor_o/2)-1'b1))
 		   count <= 12'b0;
 		else 
             count <= count + 1'b1;
@@ -40,7 +40,7 @@ always@(posedge  pclk or negedge preset_n)
 	  
 	else if(!ss_i && ((spi_mode_i == 2'b00) || ((spi_mode_i == 2'b01) && !spiswai_i)))
 	  begin
-	    if(count == (baud_rate_divisor_o/2)-1'b1)
+	    if(count == ((baud_rate_divisor_o/2)-1'b1))
 		  sclk_o <= ~sclk_o;
 		else   
            sclk_o <= sclk_o;	
@@ -61,7 +61,7 @@ always@(posedge pclk or negedge preset_n)
 	  begin 
 	    if(sclk_o)
 		  begin
-		    if(count == (baud_rate_divisor_o/2) - 2'b10)
+		    if(count == ((baud_rate_divisor_o/2) - 2'b10))
 			   mosi_send_sclk_o <= 1'b1;
 			else
                 mosi_send_sclk_o <= 1'b0;
@@ -94,7 +94,7 @@ always@(posedge pclk or negedge preset_n)
 	  begin 
 	    if(sclk_o)
 		  begin
-		    if(count == (baud_rate_divisor_o/2) -1'b1)
+		    if(count == ((baud_rate_divisor_o/2) -1'b1))
 			   miso_receive_sclk0_o <= 1'b1;
 			else
                 miso_receive_sclk0_o <= 1'b0;
@@ -109,7 +109,7 @@ always@(posedge pclk or negedge preset_n)
           miso_receive_sclk_o <= 1'b0;
 		else
 			begin
-			  if(count == (baud_rate_divisor_o/2)-1'b1)
+			  if(count == ((baud_rate_divisor_o/2)-1'b1))
 			    miso_receive_sclk_o <= 1'b1;
 			  else
 				miso_receive_sclk_o <= 1'b0;
